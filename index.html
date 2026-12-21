@@ -4,24 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KOVA PHARMA</title>
-  <meta http-equiv="refresh" content="3;url=https://wa.me/201024456396" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #0f2442 0%, #081426 70%);
-      color: #d4b26f;
-      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(circle at top, #0c2240 0%, #061326 70%);
+      color: #f4e3b2;
+      font-family: "Segoe UI", Arial, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 40px 20px 26px;
+      padding: 36px 20px 22px;
       text-align: center;
     }
-    .main {
+    .card-wrap {
       width: 100%;
-      max-width: 360px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -29,117 +28,123 @@
     }
     .logo-box {
       width: 100%;
-      max-width: 280px;
-      background: linear-gradient(145deg, #f3e4bf 0%, #e0c58a 50%, #cfa960 100%);
-      border: 2px solid #f5e6c4;
-      border-radius: 14px;
-      padding: 24px 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      margin-bottom: 22px;
+      max-width: 340px;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      padding: 6px;
+      background: linear-gradient(145deg, #f3df9e, #b88b3d, #e7cb7b);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      margin-bottom: 26px;
     }
     .logo-box img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
       display: block;
-      mix-blend-mode: multiply;
     }
     .tagline {
-      font-size: 13px;
       letter-spacing: 3px;
-      color: #d8ba7c;
-      margin-bottom: 22px;
-      text-transform: uppercase;
+      font-size: 13px;
+      color: #d9c282;
+      margin-bottom: 18px;
     }
     .divider {
-      width: 100%;
-      max-width: 220px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .divider span {
-      flex: 1;
+      width: 220px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, #c5a059, transparent);
+      background: linear-gradient(90deg, transparent, #c79f4b, transparent);
+      position: relative;
+      margin: 0 auto 24px;
     }
-    .divider i {
-      color: #d8ba7c;
-      font-style: normal;
-      font-size: 12px;
+    .divider::after {
+      content: "✦";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -54%);
+      background: #07162b;
+      padding: 0 8px;
+      color: #e6c675;
+      font-size: 13px;
     }
     h1 {
-      font-family: Georgia, serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: #e2c582;
+      font-size: 30px;
+      font-weight: 700;
+      color: #f6e7ba;
       margin-bottom: 8px;
     }
-    .title {
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      color: #c9b07a;
+    .role {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #cbb57b;
       margin-bottom: 28px;
-      text-transform: uppercase;
     }
     .status {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      font-size: 13px;
-      color: #d7dbe2;
-      margin-bottom: 18px;
+      font-size: 15px;
+      color: #dce4ef;
+      margin-bottom: 20px;
     }
     .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(212, 178, 111, 0.25);
-      border-top-color: #d4b26f;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #f3df9e;
       border-radius: 50%;
-      animation: spin 1s linear infinite;
+      animation: spin 0.9s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .btn {
       width: 100%;
-      max-width: 280px;
-      background: linear-gradient(180deg, #e2c27a 0%, #c69d4c 100%);
-      color: #0b192e;
-      text-decoration: none;
+      max-width: 340px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 22px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ebd082, #c39643);
+      color: #091729;
       font-weight: 700;
-      font-size: 15px;
-      padding: 14px 20px;
-      border-radius: 10px;
-      border: 1px solid #f4e1b1;
-      box-shadow: 0 8px 20px rgba(198, 157, 76, 0.28);
-      display: inline-block;
+      font-size: 17px;
+      text-decoration: none;
+      box-shadow: 0 0 24px rgba(224, 184, 92, 0.32);
     }
     footer {
       font-size: 11px;
-      letter-spacing: 1.2px;
-      color: rgba(215, 219, 226, 0.65);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      width: 100%;
-      max-width: 320px;
-      padding-top: 14px;
-      margin-top: 24px;
+      letter-spacing: 2px;
+      color: #9fb0c7;
+      margin-top: 28px;
     }
   </style>
 </head>
 <body>
-  <div class="main">
+  <div class="card-wrap">
     <div class="logo-box">
       <img src="logo.jpg" alt="KOVA PHARMA" />
     </div>
     <div class="tagline">DETAILS MAKE MEDICINE</div>
-    <div class="divider"><span></span><i>&#10022;</i><span></span></div>
+    <div class="divider"></div>
     <h1>Dr. Mohamed Talal</h1>
-    <div class="title">FOUNDER &amp; MANAGERIAL DIRECTOR</div>
+    <div class="role">FOUNDER &amp; MANAGERIAL DIRECTOR</div>
     <div class="status">
       <div class="spinner"></div>
       <span>Connecting you to WhatsApp...</span>
     </div>
-    <a class="btn" href="https://wa.me/201024456396">Continue to WhatsApp</a>
+    <a class="btn" id="waBtn" href="https://wa.me/201024456396">
+      <span>💬</span>
+      <span>Continue to WhatsApp</span>
+    </a>
   </div>
-  <footer>KOVA PHARMA &bull; REDIRECTING SECURELY</footer>
+  <footer>KOVA PHARMA • REDIRECTING SECURELY</footer>
+  <script>
+    setTimeout(function () {
+      window.location.href = "https://wa.me/201024456396";
+    }, 3500);
+  </script>
 </body>
 </html>
