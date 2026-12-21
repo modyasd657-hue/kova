@@ -1,150 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KOVA PHARMA</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #0c2240 0%, #061326 70%);
-      color: #f4e3b2;
-      font-family: "Segoe UI", Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 36px 20px 22px;
-      text-align: center;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KOVA PHARMA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background: radial-gradient(
+        circle at top,
+        #102b48 0%,
+        #061326 75%
+    );
+
+    color: #f4e3b2;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 36px 20px 22px;
+    text-align: center;
+}
+
+/* Main Content */
+
+.card-wrap {
+    width: 100%;
+    max-width: 420px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: auto 0;
+}
+
+/* Logo Rectangle */
+
+.logo-box {
+    width: min(100%, 324px);
+    aspect-ratio: 1.64 / 1;
+
+    border-radius: 20px;
+    padding: 5px;
+
+    background: linear-gradient(
+        145deg,
+        #f3df9e,
+        #b88b3d,
+        #e7cb7b
+    );
+
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+    margin-bottom: 26px;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+    display: block;
+}
+
+/* Tagline */
+
+.tagline {
+    font-size: 15px;
+    letter-spacing: 3px;
+
+    color: #d9c282;
+
+    margin-bottom: 78px;
+}
+
+/* Divider */
+
+.divider {
+    width: min(100%, 320px);
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c79f4b,
+        transparent
+    );
+
+    position: relative;
+
+    margin: 0 auto 34px;
+}
+
+.divider::after {
+    content: "✦";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -54%);
+
+    background: #07162b;
+
+    padding: 0 8px;
+
+    color: #e6c675;
+    font-size: 17px;
+}
+
+/* Founder Name */
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 30px;
+    font-weight: 400;
+
+    color: #e6c675;
+
+    margin-bottom: 10px;
+}
+
+/* Position */
+
+.role {
+    font-size: 15px;
+    letter-spacing: 1px;
+
+    color: #cbb57b;
+
+    margin-bottom: 100px;
+}
+
+/* WhatsApp Status */
+
+.status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    font-size: 15px;
+    color: #dce4ef;
+
+    margin-bottom: 28px;
+}
+
+.spinner {
+    width: 19px;
+    height: 19px;
+
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-top-color: #f3df9e;
+
+    border-radius: 50%;
+
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
-    .card-wrap {
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: auto 0;
-    }
-    .logo-box {
-      width: 100%;
-      max-width: 340px;
-      aspect-ratio: 16 / 10;
-      border-radius: 18px;
-      padding: 6px;
-      background: linear-gradient(145deg, #f3df9e, #b88b3d, #e7cb7b);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      margin-bottom: 26px;
-    }
-    .logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 13px;
-      display: block;
-    }
-    .tagline {
-      letter-spacing: 3px;
-      font-size: 13px;
-      color: #d9c282;
-      margin-bottom: 18px;
-    }
-    .divider {
-      width: 220px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #c79f4b, transparent);
-      position: relative;
-      margin: 0 auto 24px;
-    }
-    .divider::after {
-      content: "✦";
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -54%);
-      background: #07162b;
-      padding: 0 8px;
-      color: #e6c675;
-      font-size: 13px;
-    }
+}
+
+/* WhatsApp Button */
+
+.btn {
+    width: min(100%, 324px);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 15px 22px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        180deg,
+        #ebd082,
+        #c39643
+    );
+
+    color: #091729;
+
+    font-weight: 700;
+    font-size: 17px;
+
+    text-decoration: none;
+
+    box-shadow: 0 0 24px rgba(224, 184, 92, 0.32);
+}
+
+/* Footer */
+
+footer {
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: #9fb0c7;
+
+    margin-top: 28px;
+}
+
+/* Small Screens */
+
+@media (max-width: 380px) {
+
     h1 {
-      font-size: 30px;
-      font-weight: 700;
-      color: #f6e7ba;
-      margin-bottom: 8px;
+        font-size: 27px;
     }
+
+    .tagline {
+        font-size: 13px;
+        letter-spacing: 2.5px;
+    }
+
     .role {
-      font-size: 13px;
-      letter-spacing: 2px;
-      color: #cbb57b;
-      margin-bottom: 28px;
+        font-size: 12px;
+        letter-spacing: 0.8px;
     }
+
     .status {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-size: 15px;
-      color: #dce4ef;
-      margin-bottom: 20px;
+        font-size: 13px;
     }
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #f3df9e;
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
+
+    .logo-box {
+        width: min(100%, 300px);
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .btn {
-      width: 100%;
-      max-width: 340px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 15px 22px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #ebd082, #c39643);
-      color: #091729;
-      font-weight: 700;
-      font-size: 17px;
-      text-decoration: none;
-      box-shadow: 0 0 24px rgba(224, 184, 92, 0.32);
-    }
-    footer {
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: #9fb0c7;
-      margin-top: 28px;
-    }
-  </style>
+}
+
+</style>
 </head>
+
 <body>
-  <div class="card-wrap">
+
+<div class="card-wrap">
+
     <div class="logo-box">
-      <img src="logo.jpg" alt="KOVA PHARMA" />
+        <img src="logo.jpg" alt="KOVA PHARMA">
     </div>
-    <div class="tagline">DETAILS MAKE MEDICINE</div>
+
+    <div class="tagline">
+        DETAILS MAKE MEDICINE
+    </div>
+
     <div class="divider"></div>
+
     <h1>Dr. Mohamed Talal</h1>
-    <div class="role">FOUNDER &amp; MANAGERIAL DIRECTOR</div>
-    <div class="status">
-      <div class="spinner"></div>
-      <span>Connecting you to WhatsApp...</span>
+
+    <div class="role">
+        FOUNDER &amp; MANAGERIAL DIRECTOR
     </div>
-    <a class="btn" id="waBtn" href="https://wa.me/201024456396">
-      <span>💬</span>
-      <span>Continue to WhatsApp</span>
+
+    <div class="status">
+        <div class="spinner"></div>
+        <span>Connecting you to WhatsApp...</span>
+    </div>
+
+    <a class="btn" id="waBtn"
+       href="https://wa.me/201024456396">
+
+        <span>💬</span>
+        <span>Continue to WhatsApp</span>
+
     </a>
-  </div>
-  <footer>KOVA PHARMA • REDIRECTING SECURELY</footer>
-  <script>
-    setTimeout(function () {
-      window.location.href = "https://wa.me/201024456396";
-    }, 3500);
-  </script>
+
+</div>
+
+<footer>
+    KOVA PHARMA • REDIRECTING SECURELY
+</footer>
+
+<script>
+setTimeout(function () {
+    window.location.href = "https://wa.me/201024456396";
+}, 3500);
+</script>
+
 </body>
 </html>
