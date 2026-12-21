@@ -8,7 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #0c2240 0%, #061326 70%);
+      background: radial-gradient(circle at top, #0d2546 0%, #061428 72%);
       color: #f4e3b2;
       font-family: "Segoe UI", Arial, sans-serif;
       display: flex;
@@ -36,13 +36,44 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
       overflow: hidden;
       margin-bottom: 26px;
+      position: relative;
     }
-    .logo-box img {
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #edd694 0%, #d8b56a 55%, #e8cf86 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .logo-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 13px;
       display: block;
+    }
+    .fallback-logo {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #0b243b;
+      padding: 12px;
+    }
+    .fallback-logo .brand {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      line-height: 1.05;
+    }
+    .fallback-logo .sub {
+      font-size: 13px;
+      letter-spacing: 6px;
+      margin-top: 6px;
+      font-weight: 600;
     }
     .tagline {
       letter-spacing: 3px;
@@ -112,7 +143,7 @@
       font-weight: 700;
       font-size: 17px;
       text-decoration: none;
-      box-shadow: 0 0 24px rgba(224, 184, 92, 0.32);
+      box-shadow: 0 0 24px rgba(224, 184, 92, 0.35);
     }
     footer {
       font-size: 11px;
@@ -125,7 +156,17 @@
 <body>
   <div class="card-wrap">
     <div class="logo-box">
-      <img src="logo.jpg" alt="KOVA PHARMA" />
+      <div class="logo-inner">
+        <img
+          src="logo.jpg"
+          alt="KOVA PHARMA"
+          onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='flex';"
+        />
+        <div class="fallback-logo" id="fallbackLogo">
+          <div class="brand">KOVA</div>
+          <div class="sub">PHARMA</div>
+        </div>
+      </div>
     </div>
     <div class="tagline">DETAILS MAKE MEDICINE</div>
     <div class="divider"></div>
@@ -144,7 +185,7 @@
   <script>
     setTimeout(function () {
       window.location.href = "https://wa.me/201024456396";
-    }, 3500);
+    }, 5500);
   </script>
 </body>
 </html>
